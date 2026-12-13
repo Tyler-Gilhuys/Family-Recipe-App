@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Platform, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import { useFocusEffect } from "expo-router";
 import { useAppTheme } from "../components/ThemedViews";
 import ScreenScroll from "../components/ScreenScroll";
@@ -9,6 +9,7 @@ import { CATEGORIES } from "../constants/categories";
 import { getRecipesForBook } from "../services/recipes";
 import { printRecipes } from "../utils/recipePrint";
 import { showMessage, describeError } from "../utils/showMessage";
+import { canSavePdf } from "../utils/platform";
 
 function Check({ checked, label, onPress, color }) {
     return (
@@ -102,12 +103,13 @@ export default function BookBuilder() {
         }
     };
 
-    if (Platform.OS !== "web") {
+    if (!canSavePdf()) {
         return (
             <ScreenScroll>
                 <Text style={[styles.heading, { color: theme.text }]}>Make a Book</Text>
                 <Text style={{ color: theme.text }}>
-                    Saving a book as a PDF is only available in the web version.
+                    Saving a book as a PDF works best on a computer. Open the recipe book
+                    in a desktop browser to use this.
                 </Text>
             </ScreenScroll>
         );

@@ -31,6 +31,7 @@ import {
   confirmAction,
 } from "../../../utils/showMessage";
 import { printRecipes } from "../../../utils/recipePrint";
+import { canSavePdf } from "../../../utils/platform";
 
 const SERIF = Platform.select({
   web: "Georgia, 'Iowan Old Style', 'Times New Roman', serif",
@@ -339,7 +340,7 @@ export default function RecipeDetails() {
           )}
 
           <View style={styles.actionsRow}>
-            {Platform.OS === "web" && (
+            {canSavePdf() && (
               <Pressable
                 onPress={handleSavePdf}
                 style={({ pressed }) => [

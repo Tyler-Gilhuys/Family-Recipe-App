@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useColorScheme, View, ActivityIndicator, Pressable, Text, TextInput, useWindowDimensions, Platform } from "react-native";
+import { useColorScheme, View, ActivityIndicator, Pressable, Text, TextInput, useWindowDimensions } from "react-native";
 import { Stack, useRouter, usePathname } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Colors } from "../constants/Colors";
@@ -12,6 +12,7 @@ import Avatar from "../components/Avatar";
 import { ToastProvider } from "../components/Toast";
 import { ConfirmProvider } from "../components/ConfirmModal";
 import Wordmark from "../components/Wordmark";
+import { canSavePdf } from "../utils/platform";
 
 const RecipeSearchHeader = ({ theme }) => {
   const { searchQuery, setSearchQuery } = useRecipeSearch();
@@ -191,7 +192,7 @@ const RootLayout = () => {
                       </Text>
                     </Pressable>
 
-                    {Platform.OS === "web" && (
+                    {canSavePdf() && (
                       <Pressable onPress={() => router.push("/book")}>
                         <Text style={{ color: theme.title, fontWeight: "600" }}>
                           {isNarrow ? "Book" : "Make a Book"}
